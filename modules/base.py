@@ -23,6 +23,7 @@ class Base(Module):
         return {
             "base",
             "base-devel",  # needed to build AUR packages
+            "btrfs-progs",  # mkarchroot needs it: the AUR build dir is on btrfs
             "linux",
             "linux-firmware",
             "efibootmgr",

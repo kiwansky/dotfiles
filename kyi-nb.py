@@ -36,6 +36,12 @@ from modules.ssh_agent import SshAgent
 from modules.users import make_user_manager
 from modules.zsh import Zsh
 
+# Build AUR packages on disk, not in the /tmp tmpfs. A large build tree
+# (orca-slicer builds all its deps) otherwise fills the RAM and the kernel
+# kills the compiler.
+if decman.aur is not None:
+    decman.aur.build_dir = "/var/tmp/decman/build"
+
 decman.modules += [
     # users first, so files owned by kyi can be installed on a fresh system
     make_user_manager(),

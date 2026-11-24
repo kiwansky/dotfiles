@@ -18,4 +18,4 @@ class Apps(Module):
 
     @aur.packages
     def aur_packages(self) -> set[str]:
-        return {"orca-slicer-unstable-bin"}
+        return {"orca-slicer"}
