@@ -26,7 +26,7 @@ files/                     the config files / dotfiles
 | Module              | Packages                                                     | NixOS equivalent                                                      |
 | ------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------- |
 | `base`              | base, linux, base-devel, sudo, … + `decman` (AUR)            | base system, `time.timeZone`, `i18n.*`, hostname, wheel sudo           |
-| `users`             | —                                                            | `users.users.kyi` (zsh shell, wheel + input groups)                    |
+| `users`             | —                                                            | `users.users.kyi` (zsh shell, wheel + input groups); subuid/subgid range for rootless Docker |
 | `networking`        | networkmanager                                               | `networking.networkmanager`, static `eth0` config (kyi-ws)            |
 | `ssh`               | openssh                                                      | — (new: sshd at boot, key-only logins; kyi-ws gets `files/ssh/authorized_keys`) |
 | `bluetooth`         | bluez, bluez-utils                                           | `hardware.bluetooth` (powerOnBoot = BlueZ AutoEnable default)          |
@@ -39,7 +39,7 @@ files/                     the config files / dotfiles
 | `firefox`           | firefox                                                      | `programs.firefox` policies (Proton Pass force-installed)              |
 | `git`               | git                                                          | home-manager `programs.git` (`files/git/config`)                       |
 | `gaming`            | steam, proton-ge-custom-bin (AUR)                            | `programs.steam` + `boot.kernelModules = [hid-playstation]`            |
-| `devtools`          | ansible, python-proxmoxer, opencode-bin (AUR) | home-manager `programs.opencode`                         |
+| `devtools`          | ansible, python-proxmoxer, claude-code (AUR), docker, docker-compose, docker-buildx, slirp4netns, docker-rootless-extras (AUR) | — (new: rootless Docker as a user unit of kyi, like `virtualisation.docker.rootless`) |
 | `apps`              | signal-desktop, bambu-studio (AUR)                        | home-manager signal-desktop + bambu-studio                             |
 | `hardware/kyi_ws`  | intel-ucode, nvidia-open(+utils, lib32), egl-wayland         | the kyi-ws `hardware-configuration.nix` (NVIDIA open, modeset, modules loaded at boot); btusb autosuspend off for the RTL8761BU dongle |
 | `hardware/kyi_nb` | amd-ucode, mesa/vulkan-radeon(+lib32), power-profiles-daemon | the AMD equivalent for kyi-nb                                    |
@@ -90,9 +90,11 @@ For kyi-ws, do the same procedure with `kyi-ws.py`.
   this configuration. decman removes the other packages or makes them
   dependencies. Do not install new software with `pacman -S`. Add the new
   software to a module. Examine the decman plan before each run continues.
-- decman builds the AUR packages in a chroot in `/tmp/decman/build`. If
-  `/tmp` is a tmpfs, make sure that `/tmp` has a minimum of 6 GB of free
-  space.
+- decman builds the AUR packages in a chroot in `/var/tmp/decman/build`
+  (`decman.aur.build_dir` in the host files). The default `/tmp/decman/build`
+  is on a tmpfs: the build tree of a large package (orca-slicer) then uses
+  the RAM, and the kernel kills the compiler. Only the first decman run on a
+  new system, before this configuration is active, builds in `/tmp`.
 - The installer prepares the boot loader (systemd-boot), the disk layout, and
   the initramfs. decman does not control these items.
 - decman can enable the user units (`dms.service`, `dsearch.service`,
@@ -111,6 +113,15 @@ For kyi-ws, do the same procedure with `kyi-ws.py`.
 - The file `dms/outputs.kdl` contains the monitor layout. Each machine has
   its own version: `files/niri/outputs-kyi-ws.kdl` and
   `files/niri/outputs-kyi-nb.kdl`.
+- Docker is rootless: dockerd runs as the user unit `docker.service` of
+  `kyi`, and `files/zsh/zshrc` sets `DOCKER_HOST` to
+  `unix://$XDG_RUNTIME_DIR/docker.sock`. decman only enables the unit. After
+  the first run, start it with `systemctl --user start docker` or log in
+  again. Do not enable the system `docker.service`; the rootless daemon
+  works without it and without the `docker` group. Containers stop at
+  logout. Run `loginctl enable-linger kyi` once if they should keep running.
+  Rootless Docker cannot publish ports below 1024 without the sysctl
+  `net.ipv4.ip_unprivileged_port_start=0`.
 
 ## Intentional differences from the NixOS configuration
 
