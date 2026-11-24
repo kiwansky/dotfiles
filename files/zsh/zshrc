@@ -17,5 +17,8 @@ source "$ZSH/oh-my-zsh.sh"
 # SSH agent socket (systemd socket activation)
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 
+# Rootless Docker daemon of this user (modules/devtools.py)
+export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/docker.sock"
+
 # Must stay at the end of .zshrc.
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
