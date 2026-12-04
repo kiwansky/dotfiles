@@ -1,4 +1,4 @@
-"""Desktop applications: Signal and Bambu Studio.
+"""Desktop applications: Signal, Obsidian and Bambu Studio.
 
 Replaces the home-manager packages signal-desktop and bambu-studio (AUR).
 """
@@ -14,7 +14,7 @@ class Apps(Module):
 
     @pacman.packages
     def pacman_packages(self) -> set[str]:
-        return {"signal-desktop"}
+        return {"obsidian", "signal-desktop"}
 
     @aur.packages
     def aur_packages(self) -> set[str]:
