@@ -1,4 +1,8 @@
-"""Development tools: Ansible, proxmoxer, Claude Code, rootless Docker.
+"""Development tools: Ansible, proxmoxer, Claude Code, Proton Pass CLI,
+rootless Docker.
+
+``pass-cli`` (proton-pass-cli, AUR) is built from the tagged upstream source
+and links the system sqlcipher. Log in once per machine with ``pass-cli login``.
 
 Docker runs rootless (https://docs.docker.com/engine/security/rootless/):
 dockerd is a systemd *user* unit of kyi, so there is no root daemon and no
@@ -58,6 +62,7 @@ class DevTools(Module):
     def aur_packages(self) -> set[str]:
         return {
             "claude-code",
+            "proton-pass-cli",  # pass-cli
             "docker-rootless-extras",
         }
 

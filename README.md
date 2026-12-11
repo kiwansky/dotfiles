@@ -39,7 +39,7 @@ files/                     the config files / dotfiles
 | `firefox`           | firefox                                                      | `programs.firefox` policies (Proton Pass force-installed)              |
 | `git`               | git                                                          | home-manager `programs.git` (`files/git/config`)                       |
 | `gaming`            | steam, proton-ge-custom-bin (AUR)                            | `programs.steam` + `boot.kernelModules = [hid-playstation]`            |
-| `devtools`          | ansible, python-proxmoxer, claude-code (AUR), docker, docker-compose, docker-buildx, slirp4netns, docker-rootless-extras (AUR) | — (new: rootless Docker as a user unit of kyi, like `virtualisation.docker.rootless`) |
+| `devtools`          | ansible, python-proxmoxer, claude-code (AUR), proton-pass-cli (AUR), docker, docker-compose, docker-buildx, slirp4netns, docker-rootless-extras (AUR) | — (new: rootless Docker as a user unit of kyi, like `virtualisation.docker.rootless`) |
 | `apps`              | signal-desktop, obsidian, bambu-studio (AUR)              | home-manager signal-desktop + bambu-studio                             |
 | `hardware/kyi_ws`  | intel-ucode, nvidia-open(+utils, lib32), egl-wayland         | the kyi-ws `hardware-configuration.nix` (NVIDIA open, modeset, modules loaded at boot); btusb autosuspend off for the RTL8761BU dongle |
 | `hardware/kyi_nb` | amd-ucode, mesa/vulkan-radeon(+lib32), power-profiles-daemon | the AMD equivalent for kyi-nb                                    |
