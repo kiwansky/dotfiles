@@ -1,4 +1,4 @@
-"""Development tools: Ansible, proxmoxer, Claude Code, Proton Pass CLI,
+"""Development tools: Ansible, proxmoxer, age, Claude Code, Proton Pass CLI,
 rootless Docker.
 
 ``pass-cli`` (proton-pass-cli, AUR) is built from the tagged upstream source
@@ -52,6 +52,7 @@ class DevTools(Module):
         return {
             "ansible",
             "python-proxmoxer",  # Proxmox API client, used by the community.proxmox Ansible modules
+            "age",  # file encryption: age, age-keygen
             "docker",
             "docker-compose",
             "docker-buildx",  # BuildKit frontend; without it builds use the legacy builder (no RUN --mount)
