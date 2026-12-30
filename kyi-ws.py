@@ -19,6 +19,7 @@ import decman
 from modules import files_path
 from modules.apps import Apps
 from modules.audio import Audio
+from modules.bambu_studio import BambuStudio
 from modules.base import Base
 from modules.bluetooth import Bluetooth
 from modules.devtools import DevTools
@@ -62,4 +63,5 @@ decman.modules += [
     Gaming(),
     DevTools(),
     Apps(),
+    BambuStudio(),
 ]

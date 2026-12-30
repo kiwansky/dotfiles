@@ -1,6 +1,7 @@
-"""Desktop applications: Signal, Obsidian and Bambu Studio.
+"""Desktop applications: Signal, Obsidian and OrcaSlicer (AUR).
 
-Replaces the home-manager packages signal-desktop and bambu-studio (AUR).
+Replaces the home-manager package signal-desktop. Bambu Studio is in
+modules/bambu_studio.py (kyi-ws only).
 """
 
 from decman import Module

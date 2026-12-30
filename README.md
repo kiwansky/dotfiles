@@ -40,7 +40,8 @@ files/                     the config files / dotfiles
 | `git`               | git                                                          | home-manager `programs.git` (`files/git/config`)                       |
 | `gaming`            | steam, proton-ge-custom-bin (AUR)                            | `programs.steam` + `boot.kernelModules = [hid-playstation]`            |
 | `devtools`          | ansible, python-proxmoxer, age, claude-code (AUR), proton-pass-cli (AUR), docker, docker-compose, docker-buildx, slirp4netns, docker-rootless-extras (AUR) | — (new: rootless Docker as a user unit of kyi, like `virtualisation.docker.rootless`) |
-| `apps`              | signal-desktop, obsidian, bambu-studio (AUR)              | home-manager signal-desktop + bambu-studio                             |
+| `apps`              | signal-desktop, obsidian, orca-slicer (AUR)                  | home-manager signal-desktop                                            |
+| `bambu_studio`      | bambu-studio (AUR)                                           | home-manager bambu-studio (kyi-ws only; desktop entry with the WebKit workaround for NVIDIA) |
 | `hardware/kyi_ws`  | intel-ucode, nvidia-open(+utils, lib32), egl-wayland         | the kyi-ws `hardware-configuration.nix` (NVIDIA open, modeset, modules loaded at boot); btusb autosuspend off for the RTL8761BU dongle |
 | `hardware/kyi_nb` | amd-ucode, mesa/vulkan-radeon(+lib32), power-profiles-daemon | the AMD equivalent for kyi-nb                                    |
 
